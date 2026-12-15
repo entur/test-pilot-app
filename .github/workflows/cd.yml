@@ -15,6 +15,7 @@ jobs:
       authenticate: false
 
   trigger-downstream-cd:
+        needs: [docker-build]
         name: Trigger deployment
         uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1
         permissions:
