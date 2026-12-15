@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+
+jobs:
+
+  docker-build:
+    name: Docker Build
+    permissions:
+      contents: read
+      id-token: write
+    uses: entur/gha-docker/.github/workflows/build.yml@v1
+    with:
+      authenticate: false
+
+  trigger-downstream-cd:
+        needs: [docker-build]
+        name: Trigger deployment
+        uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1
+        permissions:
+          id-token: write
+        with:
+          workflow_type: deploy
+          target_repository: entur/test-pilot-app-internal
+          payload: '{"version": "1.2.3"}' # optional, must be a JSON object
